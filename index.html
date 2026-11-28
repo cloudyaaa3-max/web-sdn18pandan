@@ -8,162 +8,496 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Fonts: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --navy-dark: #062346;
+            --navy-primary: #0b4a8f;
+            --navy-light: #1a66ba;
+            --gold-accent: #f59e0b;
+            --gold-soft: #fde68a;
+            --crimson: #dc2626;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+            overflow-x: hidden;
         }
-        .bg-navy { background-color: #0b4a8f; }
-        .text-navy { color: #0b4a8f; }
-        .btn-red { background-color: #dc2626; color: white; border-radius: 50px; }
-        .btn-red:hover { background-color: #b91c1c; color: white; }
-        .btn-navy { background-color: #0b4a8f; color: white; border-radius: 50px; }
-        .btn-navy:hover { background-color: #083568; color: white; }
-        
+
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .bg-navy-deep { background-color: var(--navy-dark); }
+        .bg-navy { background-color: var(--navy-primary); }
+        .text-navy { color: var(--navy-primary); }
+        .text-navy-deep { color: var(--navy-dark); }
+
+        /* Gradien Teks Emas */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Tombol Premium */
+        .btn-luxury-red {
+            background: linear-gradient(135deg, #e11d48 0%, #b91c1c 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-luxury-red:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(220, 38, 38, 0.48);
+        }
+
+        .btn-luxury-navy {
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(11, 74, 143, 0.28);
+            transition: all 0.3s ease;
+        }
+        .btn-luxury-navy:hover {
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(11, 74, 143, 0.4);
+        }
+
+        .btn-glass-gold {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(253, 230, 138, 0.55);
+            color: #ffffff;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-glass-gold:hover {
+            background: #ffffff;
+            color: var(--navy-dark);
+            border-color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Navbar Kaca */
+        .navbar-luxury {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(11, 74, 143, 0.08);
+        }
+
         /* Hero Section */
-        .hero-section {
-            background: linear-gradient(rgba(11, 74, 143, 0.65), rgba(11, 74, 143, 0.55)), url('assets/img/hero-sekolah.jpeg') center/cover no-repeat;
-            min-height: 460px;
-            color: white;
-            border-bottom: 6px solid #dc2626;
+        .hero-luxury {
+            background: linear-gradient(120deg, rgba(6, 35, 70, 0.94) 0%, rgba(11, 74, 143, 0.80) 52%, rgba(6, 35, 70, 0.55) 100%),
+                        url('assets/img/hero-sekolah.jpeg') center/cover no-repeat;
+            min-height: 560px;
+            color: #ffffff;
+            position: relative;
+            padding-bottom: 85px;
         }
-        
-        /* Kartu Jelajahi Informasi */
-        .quick-card {
-            background: white;
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(253, 230, 138, 0.35);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--gold-soft);
+        }
+
+        /* Floating Stats Panel */
+        .floating-stats-wrapper {
+            margin-top: -58px;
+            position: relative;
+            z-index: 10;
+        }
+        .stats-glass-box {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(11, 74, 143, 0.08);
+            box-shadow: 0 20px 50px rgba(6, 35, 70, 0.12);
+            padding: 24px 20px;
+        }
+        .stat-item {
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .stat-item:not(:last-child)::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 15%;
+                height: 70%;
+                width: 1px;
+                background: linear-gradient(to bottom, transparent, #cbd5e1, transparent);
+            }
+        }
+        .stat-icon {
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
-            padding: 20px 10px;
-            text-align: center;
-            border: 1px solid #e2e8f0;
-            transition: all 0.2s ease;
-            text-decoration: none;
-            color: #0b4a8f;
-            display: block;
-            height: 100%;
-        }
-        .quick-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(11, 74, 143, 0.12);
-            border-color: #0b4a8f;
-        }
-        .icon-circle {
-            width: 52px;
-            height: 52px;
-            background-color: #eff6ff;
-            border-radius: 50%;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: var(--navy-primary);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 12px;
-            font-size: 1.4rem;
-            color: #0b4a8f;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        /* Section Title Decoration */
+        .section-kicker {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--crimson);
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+        .gold-divider {
+            width: 64px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy-primary) 0%, var(--gold-accent) 100%);
+            border-radius: 50px;
+        }
+
+        /* Kartu Menu Eksekutif */
+        .exec-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 24px 16px;
+            border: 1px solid rgba(11, 74, 143, 0.08);
+            box-shadow: 0 10px 25px rgba(6, 35, 70, 0.04);
+            text-decoration: none;
+            color: var(--navy-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .exec-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--navy-primary), var(--gold-accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .exec-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(6, 35, 70, 0.13);
+            border-color: rgba(11, 74, 143, 0.22);
+            color: var(--navy-primary);
+        }
+        .exec-card:hover::before {
+            opacity: 1;
+        }
+        .exec-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--navy-primary) 0%, var(--navy-dark) 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 20px rgba(11, 74, 143, 0.24);
+            border: 2px solid rgba(253, 230, 138, 0.45);
+            transition: transform 0.35s ease;
+        }
+        .exec-card:hover .exec-icon-box {
+            transform: scale(1.08) rotate(-3deg);
+        }
+        .exec-arrow {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            margin-top: 6px;
+            transition: all 0.3s ease;
+        }
+        .exec-card:hover .exec-arrow {
+            color: var(--crimson);
+            transform: translateX(3px);
+        }
+
+        /* Kartu Berita & Agenda */
+        .news-master-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid rgba(11, 74, 143, 0.08);
+            box-shadow: 0 14px 35px rgba(6, 35, 70, 0.06);
+            overflow: hidden;
+            transition: all 0.35s ease;
+        }
+        .news-master-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 45px rgba(6, 35, 70, 0.12);
+        }
+        .news-img-box {
+            position: relative;
+            height: 100%;
+            min-height: 240px;
+            overflow: hidden;
+        }
+        .news-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .news-master-card:hover .news-img-box img {
+            transform: scale(1.06);
+        }
+        .tag-floating {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Etalase Lingkungan Sekolah */
+        .campus-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 210px;
+            box-shadow: 0 12px 28px rgba(6, 35, 70, 0.1);
+            display: block;
+        }
+        .campus-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .campus-card:hover img {
+            transform: scale(1.08);
+        }
+        .campus-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(6, 35, 70, 0.88) 0%, rgba(6, 35, 70, 0.15) 60%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 18px;
+            color: #ffffff;
+        }
+
+        /* Animasi Scroll Halus */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body>
 
-    <!-- 1. Top Bar -->
-    <div class="bg-navy text-white py-2 small">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap">
-            <div>
-                <span class="me-3"><i class="bi bi-telephone-fill me-1"></i> TELP: 0812 3456 7890</span>
-                <span><i class="bi bi-envelope-fill me-1"></i> EMAIL: sdn18pandan@gmail.com</span>
+    <!-- 1. Top Bar Eksekutif -->
+    <div class="bg-navy-deep text-white py-2" style="font-size: 0.76rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3">
+                <span><i class="bi bi-telephone-fill text-warning me-1"></i> 0812 3456 7890</span>
+                <span class="d-none d-sm-inline opacity-25">|</span>
+                <span><i class="bi bi-envelope-fill text-warning me-1"></i> sdn18pandan@gmail.com</span>
             </div>
             <div class="d-flex gap-3">
-                <a href="#" class="text-white" title="Instagram"><i class="bi bi-instagram"></i></a>
-                <a href="#" class="text-white" title="TikTok"><i class="bi bi-tiktok"></i></a>
-                <a href="#" class="text-white" title="YouTube"><i class="bi bi-youtube"></i></a>
+                <a href="#" class="text-white opacity-75" title="Instagram"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white opacity-75" title="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a href="#" class="text-white opacity-75" title="YouTube"><i class="bi bi-youtube"></i></a>
             </div>
         </div>
     </div>
 
     <!-- 2. Navbar Utama -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-light navbar-luxury sticky-top py-2">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <!-- Ganti src dengan nama file logo di folder assets/img/ -->
                 <img src="assets/img/logo-sekolah.png" alt="Logo SDN 18 Pandan" width="48" height="48" class="me-2" onerror="this.style.display='none'">
                 <div>
-                    <div class="fw-bold text-navy lh-1" style="font-size: 1.05rem;">SD NEGERI 18 PANDAN</div>
-                    <small class="text-muted fst-italic" style="font-size: 0.75rem;">Berilmu, Berkarakter, Berprestasi</small>
+                    <div class="fw-extrabold text-navy-deep lh-1" style="font-size: 1.05rem; letter-spacing: -0.2px;">SD NEGERI 18 PANDAN</div>
+                    <small class="text-muted fst-italic" style="font-size: 0.73rem;">Berilmu, Berkarakter, Berprestasi</small>
                 </div>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 fw-medium small">
-                    <li class="nav-item"><a class="nav-link active text-navy fw-bold" href="index.html">BERANDA</a></li>
-                    <li class="nav-item"><a class="nav-link" href="profil.html">PROFIL</a></li>
-                    <li class="nav-item"><a class="nav-link" href="berita.html">BERITA</a></li>
-                    <li class="nav-item"><a class="nav-link" href="galeri.html">GALERI</a></li>
-                    <li class="nav-item ms-lg-2">
-                        <a class="btn btn-red btn-sm px-4 fw-semibold" href="kontak.html">KONTAK</a>
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 fw-semibold small">
+                    <li class="nav-item"><a class="nav-link active text-danger fw-bold border-bottom border-danger border-2" href="index.html">BERANDA</a></li>
+                    <li class="nav-item"><a class="nav-link text-navy-deep" href="profil.html">PROFIL</a></li>
+                    <li class="nav-item"><a class="nav-link text-navy-deep" href="berita.html">BERITA</a></li>
+                    <li class="nav-item"><a class="nav-link text-navy-deep" href="galeri.html">GALERI</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-luxury-red btn-sm px-4 py-2" href="kontak.html">KONTAK</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- 3. Hero Banner -->
-    <section class="hero-section d-flex align-items-center">
+    <!-- 3. Hero Banner Sinematik -->
+    <section class="hero-luxury d-flex align-items-center">
         <div class="container py-5">
-            <div class="col-lg-7">
-                <p class="fs-5 mb-1">Selamat Datang di</p>
-                <h1 class="display-4 fw-bold mb-2">SD NEGERI 18 PANDAN</h1>
-                <p class="fst-italic mb-4 opacity-90">"Mendidik dengan Hati, Membentuk Generasi Berprestasi"</p>
+            <div class="col-lg-8">
+                <div class="hero-pill mb-3">
+                    <i class="bi bi-award-fill text-warning"></i>
+                    <span>Portal Resmi &bull; NPSN 30102756</span>
+                </div>
+                <p class="fs-5 mb-1 text-white opacity-90">Selamat Datang di</p>
+                <h1 class="display-4 fw-extrabold mb-3" style="letter-spacing: -0.8px; line-height: 1.15;">
+                    SD NEGERI 18 <span class="text-gold-gradient">PANDAN</span>
+                </h1>
+                <p class="font-serif-italic fs-5 mb-4 text-white opacity-90">
+                    "Mendidik dengan Hati, Membentuk Generasi Berprestasi"
+                </p>
                 <div class="d-flex flex-wrap gap-3">
-                    <a href="profil.html" class="btn btn-red px-4 py-2 fw-semibold">Profil Sekolah &rarr;</a>
-                    <a href="kalender.html" class="btn btn-navy px-4 py-2 fw-semibold border border-white">Kalender Akademik &rarr;</a>
+                    <a href="profil.html" class="btn btn-luxury-red px-4 py-3">Profil Sekolah <i class="bi bi-arrow-right ms-1"></i></a>
+                    <a href="kalender.html" class="btn btn-glass-gold px-4 py-3">Kalender Akademik <i class="bi bi-calendar3 ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3.5. Floating Glass Stats Bar -->
+    <section class="floating-stats-wrapper">
+        <div class="container">
+            <div class="stats-glass-box">
+                <div class="row g-3 align-items-center">
+                    <div class="col-6 col-md-3 stat-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon"><i class="bi bi-person-badge-fill"></i></div>
+                            <div>
+                                <div class="fw-extrabold text-navy-deep fs-5 lh-1">8 Pendidik</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">1 Kepsek &amp; 7 Guru</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon"><i class="bi bi-tv-fill"></i></div>
+                            <div>
+                                <div class="fw-extrabold text-navy-deep fs-5 lh-1">Smart Class</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">Media Belajar Digital</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon"><i class="bi bi-shield-check"></i></div>
+                            <div>
+                                <div class="fw-extrabold text-navy-deep fs-5 lh-1">30102756</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">NPSN Terdaftar</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 stat-item">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                            <div>
+                                <div class="fw-extrabold text-navy-deep fs-5 lh-1">Tempunak</div>
+                                <small class="text-muted" style="font-size: 0.75rem;">Dusun Landau Tuan</small>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- 4. Jelajahi Informasi Sekolah -->
-    <section class="py-5" style="background-color: #eef4fb;">
+    <section class="py-5 mt-2 reveal-up">
         <div class="container">
             <div class="text-center mb-4">
-                <h3 class="fw-bold text-navy mb-1">Jelajahi Informasi Sekolah</h3>
-                <p class="text-muted small">Temukan informasi dan layanan SD Negeri 18 Pandan</p>
+                <span class="section-kicker">Akses Cepat Layanan</span>
+                <h2 class="fw-extrabold text-navy-deep mb-1">Jelajahi Informasi Sekolah</h2>
+                <p class="text-muted small mb-2">Temukan informasi lengkap seputar layanan pendidikan SD Negeri 18 Pandan</p>
+                <div class="gold-divider mx-auto"></div>
             </div>
-            <div class="row g-3">
+            <div class="row g-3 mt-2">
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="fasilitas.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-building"></i></div>
-                        <div class="fw-semibold small">Fasilitas Sekolah</div>
+                    <a href="fasilitas.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-building"></i></div>
+                        <div class="fw-bold small">Fasilitas Sekolah</div>
+                        <div class="exec-arrow">Lihat detail &rarr;</div>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="guru.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-people-fill"></i></div>
-                        <div class="fw-semibold small">Guru & Tendik</div>
+                    <a href="guru.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-people-fill"></i></div>
+                        <div class="fw-bold small">Guru &amp; Tendik</div>
+                        <div class="exec-arrow">8 Pendidik &rarr;</div>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="prestasi.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-trophy-fill"></i></div>
-                        <div class="fw-semibold small">Prestasi Sekolah</div>
+                    <a href="prestasi.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-trophy-fill"></i></div>
+                        <div class="fw-bold small">Prestasi Sekolah</div>
+                        <div class="exec-arrow">Pencapaian &rarr;</div>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="galeri.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-images"></i></div>
-                        <div class="fw-semibold small">Galeri Kegiatan</div>
+                    <a href="galeri.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-images"></i></div>
+                        <div class="fw-bold small">Galeri Kegiatan</div>
+                        <div class="exec-arrow">Dokumentasi &rarr;</div>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="berita.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-newspaper"></i></div>
-                        <div class="fw-semibold small">Berita & Pengumuman</div>
+                    <a href="berita.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-newspaper"></i></div>
+                        <div class="fw-bold small">Berita &amp; Info</div>
+                        <div class="exec-arrow">Kabar terkini &rarr;</div>
                     </a>
                 </div>
                 <div class="col-6 col-md-4 col-lg-2">
-                    <a href="kontak.html" class="quick-card">
-                        <div class="icon-circle"><i class="bi bi-geo-alt-fill"></i></div>
-                        <div class="fw-semibold small">Lokasi</div>
+                    <a href="kontak.html" class="exec-card">
+                        <div class="exec-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div class="fw-bold small">Lokasi Sekolah</div>
+                        <div class="exec-arrow">Peta &amp; kontak &rarr;</div>
                     </a>
                 </div>
             </div>
@@ -171,26 +505,35 @@
     </section>
 
     <!-- 5. Berita & Pengumuman -->
-    <section class="py-5 bg-white">
+    <section class="py-5 bg-white reveal-up">
         <div class="container">
-            <h3 class="fw-bold text-navy mb-1">Berita & Pengumuman</h3>
-            <p class="text-muted small mb-4">Informasi terbaru seputar kegiatan dan pengumuman sekolah</p>
+            <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
+                <div>
+                    <span class="section-kicker">Kabar Terkini</span>
+                    <h2 class="fw-extrabold text-navy-deep mb-1">Berita &amp; Pengumuman</h2>
+                    <div class="gold-divider"></div>
+                </div>
+                <a href="berita.html" class="text-navy fw-bold small text-decoration-none mt-2 mt-md-0">Semua Berita <i class="bi bi-arrow-right"></i></a>
+            </div>
 
             <div class="row g-4">
                 <!-- Kartu Berita Utama (Kiri) -->
                 <div class="col-lg-8">
-                    <div class="card border shadow-sm h-100 p-3 rounded-4">
-                        <div class="row g-3 align-items-center h-100">
+                    <div class="news-master-card h-100">
+                        <div class="row g-0 h-100">
                             <div class="col-md-5">
-                                <div class="bg-light rounded-3 d-flex align-items-center justify-content-center text-navy fw-bold fs-3" style="height: 200px;">
-                                    INFO
+                                <div class="news-img-box">
+                                    <img src="assets/img/gedung-sekolah.jpeg" alt="Kegiatan SD Negeri 18 Pandan">
+                                    <span class="tag-floating">KEGIATAN SEKOLAH</span>
                                 </div>
                             </div>
-                            <div class="col-md-7">
-                                <span class="text-danger fw-bold small text-uppercase">Kegiatan Sekolah</span>
-                                <h5 class="fw-bold text-navy mt-1">Membangun Generasi Berkarakter dan Berprestasi</h5>
-                                <p class="text-muted small">Ikuti kabar terbaru tentang kegiatan, program, dan prestasi peserta didik di SD Negeri 18 Pandan.</p>
-                                <a href="detail-berita.html" class="btn btn-navy btn-sm px-4">Baca selengkapnya</a>
+                            <div class="col-md-7 p-4 d-flex flex-column justify-content-center">
+                                <small class="text-muted fw-semibold mb-2"><i class="bi bi-calendar3 text-warning me-1"></i> Tahun Ajaran 2026/2027</small>
+                                <h4 class="fw-bold text-navy-deep mb-2">Membangun Generasi Berkarakter dan Berprestasi</h4>
+                                <p class="text-muted small mb-4">Ikuti kabar terbaru tentang kegiatan pembelajaran, pembinaan karakter, serta prestasi peserta didik di SD Negeri 18 Pandan.</p>
+                                <div>
+                                    <a href="detail-berita.html" class="btn btn-luxury-navy btn-sm px-4 py-2">Baca Selengkapnya &rarr;</a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -198,40 +541,111 @@
 
                 <!-- Kartu Pintas Kanan -->
                 <div class="col-lg-4 d-flex flex-column gap-3">
-                    <div class="card border shadow-sm p-3 rounded-4 flex-fill justify-content-center">
-                        <h6 class="fw-bold text-navy mb-1">Kalender Akademik</h6>
-                        <p class="text-muted small mb-2">Lihat jadwal kegiatan dan agenda sekolah.</p>
-                        <a href="kalender.html" class="text-danger fw-semibold small text-decoration-none">Lihat kalender &rarr;</a>
+                    <div class="news-master-card p-4 flex-fill d-flex flex-column justify-content-center" style="border-left: 5px solid var(--navy-primary);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-primary bg-opacity-10 text-navy p-2 rounded-3"><i class="bi bi-calendar-event-fill"></i></span>
+                            <h6 class="fw-bold text-navy-deep mb-0">Kalender Akademik</h6>
+                        </div>
+                        <p class="text-muted small mb-3">Pantau jadwal ujian, hari efektif, dan agenda resmi sekolah.</p>
+                        <a href="kalender.html" class="text-danger fw-bold small text-decoration-none">Buka Kalender &rarr;</a>
                     </div>
-                    <div class="card border shadow-sm p-3 rounded-4 flex-fill justify-content-center">
-                        <h6 class="fw-bold text-navy mb-1">Profil Sekolah</h6>
-                        <p class="text-muted small mb-2">Kenali visi, misi, sejarah, dan tenaga pendidik.</p>
-                        <a href="profil.html" class="text-danger fw-semibold small text-decoration-none">Lihat profil &rarr;</a>
+                    <div class="news-master-card p-4 flex-fill d-flex flex-column justify-content-center" style="border-left: 5px solid var(--gold-accent);">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="badge bg-warning bg-opacity-10 text-warning p-2 rounded-3"><i class="bi bi-bank2"></i></span>
+                            <h6 class="fw-bold text-navy-deep mb-0">Profil &amp; Tenaga Pendidik</h6>
+                        </div>
+                        <p class="text-muted small mb-3">Kenali visi, misi, sejarah, dan profil lengkap dewan guru.</p>
+                        <a href="profil.html" class="text-danger fw-bold small text-decoration-none">Lihat Profil &rarr;</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. Footer -->
-    <footer class="bg-navy text-white pt-4 pb-3">
+    <!-- 5.5. Etalase Lingkungan & Fasilitas Sekolah -->
+    <section class="py-5 reveal-up" style="background-color: #eef4fb;">
         <div class="container">
-            <div class="d-flex justify-content-between align-items-center flex-wrap border-bottom border-secondary pb-3 mb-3">
+            <div class="d-flex justify-content-between align-items-end flex-wrap mb-4">
                 <div>
-                    <h6 class="fw-bold mb-0">SD NEGERI 18 PANDAN</h6>
-                    <small class="opacity-75">Berilmu, Berkarakter, Berprestasi</small>
+                    <span class="section-kicker">Sarana &amp; Prasarana</span>
+                    <h2 class="fw-extrabold text-navy-deep mb-1">Lingkungan Belajar Kami</h2>
+                    <div class="gold-divider"></div>
                 </div>
-                <div class="small opacity-75 mt-2 mt-md-0">
-                    Kontak: 0812 3456 7890 | sdn18pandan@gmail.com
+                <a href="fasilitas.html" class="text-navy fw-bold small text-decoration-none mt-2 mt-md-0">Lihat Semua Fasilitas <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <a href="fasilitas.html" class="campus-card text-decoration-none">
+                        <img src="assets/img/smart-tv.jpeg" alt="Smart TV Pembelajaran">
+                        <div class="campus-overlay">
+                            <span class="badge bg-warning text-dark fw-bold mb-1" style="width: fit-content; font-size: 0.65rem;">DIGITAL CLASS</span>
+                            <h6 class="fw-bold mb-0">Smart TV Pembelajaran Interaktif</h6>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="fasilitas.html" class="campus-card text-decoration-none">
+                        <img src="assets/img/ruang-kelas.jpeg" alt="Ruang Kelas Nyaman">
+                        <div class="campus-overlay">
+                            <span class="badge bg-light text-navy fw-bold mb-1" style="width: fit-content; font-size: 0.65rem;">RUANG BELAJAR</span>
+                            <h6 class="fw-bold mb-0">Ruang Kelas Bersih &amp; Kondusif</h6>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <a href="fasilitas.html" class="campus-card text-decoration-none">
+                        <img src="assets/img/lapangan.jpeg" alt="Lapangan Sekolah">
+                        <div class="campus-overlay">
+                            <span class="badge bg-danger text-white fw-bold mb-1" style="width: fit-content; font-size: 0.65rem;">AREA TERBUKA</span>
+                            <h6 class="fw-bold mb-0">Lapangan Upacara &amp; Olahraga</h6>
+                        </div>
+                    </a>
                 </div>
             </div>
-            <div class="text-center small opacity-75">
-                &copy; 2025 SD Negeri 18 Pandan. Semua hak dilindungi.
+        </div>
+    </section>
+
+    <!-- 6. Footer Mewah -->
+    <footer class="bg-navy-deep text-white pt-5 pb-3" style="border-top: 4px solid var(--gold-accent);">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-white border-opacity-10">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center mb-2">
+                        <img src="assets/img/logo-sekolah.png" alt="Logo SDN 18 Pandan" width="42" height="42" class="me-2" onerror="this.style.display='none'">
+                        <div>
+                            <h6 class="fw-extrabold mb-0">SD NEGERI 18 PANDAN</h6>
+                            <small class="text-warning fst-italic">Berilmu, Berkarakter, Berprestasi</small>
+                        </div>
+                    </div>
+                    <p class="small opacity-75 mb-0" style="max-width: 420px;">
+                        Dusun Landau Tuan, Desa Repak Sari, Kec. Tempunak, Kab. Sintang &bull; NPSN 30102756
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end d-flex flex-column justify-content-center">
+                    <div class="small opacity-90 mb-1"><i class="bi bi-telephone-fill text-warning me-1"></i> 0812 3456 7890</div>
+                    <div class="small opacity-90"><i class="bi bi-envelope-fill text-warning me-1"></i> sdn18pandan@gmail.com</div>
+                </div>
+            </div>
+            <div class="text-center small opacity-60 pt-3">
+                &copy; 2026 SD Negeri 18 Pandan. Semua hak dilindungi.
             </div>
         </div>
     </footer>
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animasi muncul halus saat halaman digulir
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    </script>
 </body>
 </html>
