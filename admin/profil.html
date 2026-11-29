@@ -6,6 +6,8 @@
     <title>Pengaturan Profil Sekolah - Admin SD Negeri 18 Pandan</title>
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <!-- Google Fonts: Poppins -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -113,6 +115,7 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         .topbar {
             background-color: #ffffff;
@@ -143,16 +146,16 @@
             font-size: 0.82rem;
             margin-bottom: 8px;
         }
-        .form-control-custom {
+        .form-control-custom, .form-select-custom {
             background-color: #eef3fa;
             border: 1px solid transparent;
             border-radius: 12px;
-            padding: 13px 16px;
-            font-size: 0.85rem;
-            color: #475569;
-            line-height: 1.6;
+            padding: 11px 14px;
+            font-size: 0.84rem;
+            color: #334155;
+            line-height: 1.5;
         }
-        .form-control-custom:focus {
+        .form-control-custom:focus, .form-select-custom:focus {
             background-color: #eef3fa;
             border-color: #0b3d82;
             color: #1e293b;
@@ -171,6 +174,165 @@
         .btn-pill-navy:hover {
             background-color: #082c5e;
             color: #ffffff;
+        }
+        .btn-pill-soft {
+            background-color: #eef3fa;
+            color: #0b3d82;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .btn-pill-soft:hover {
+            background-color: #dce7f7;
+            color: #082c5e;
+        }
+
+        /* Upload Foto Opsional per Jabatan */
+        .avatar-upload-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .avatar-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: #eef3fa;
+            border: 1px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: #64748b;
+            font-size: 1.05rem;
+        }
+        .avatar-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Bagan Organisasi dengan Garis Cabang Tersambung Penuh */
+        .org-preview-box {
+            background: radial-gradient(circle at top, #ffffff 0%, #f1f5fb 100%);
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 20px;
+            overflow-x: auto;
+        }
+        .org-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: max-content;
+            margin: 0 auto;
+        }
+        .org-stem-down {
+            width: 2px;
+            height: 22px;
+            background-color: #94a3b8;
+            margin: 0 auto;
+        }
+        .org-branch-row {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+        }
+        .org-branch-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 12px;
+            position: relative;
+        }
+        /* Garis atas tiap kotak cabang */
+        .org-branch-col::before {
+            content: '';
+            width: 2px;
+            height: 20px;
+            background-color: #94a3b8;
+        }
+        .org-branch-row.no-top-stem .org-branch-col::before,
+        .org-branch-row.no-top-stem .org-branch-col::after {
+            display: none;
+        }
+        /* Garis mendatar penghubung antar cabang */
+        .org-branch-col::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #94a3b8;
+        }
+        .org-branch-col:first-child::after {
+            left: 50%;
+        }
+        .org-branch-col:last-child::after {
+            right: 50%;
+        }
+        .org-branch-col:only-child::after {
+            display: none;
+        }
+        /* Garis turun di bawah tiap kotak jika ada tingkat di bawahnya */
+        .org-node-down {
+            width: 2px;
+            height: 20px;
+            background-color: #94a3b8;
+            margin: 0 auto;
+        }
+        /* Garis mendatar penyatu bagian bawah cabang */
+        .org-bottom-bar {
+            height: 2px;
+            background-color: #94a3b8;
+            margin: 0 auto;
+        }
+
+        .org-node {
+            background: #ffffff;
+            border: 1px solid #dbe4f0;
+            border-top: 4px solid #0b3d82;
+            border-radius: 14px;
+            padding: 14px 18px;
+            min-width: 190px;
+            max-width: 230px;
+            text-align: center;
+            box-shadow: 0 6px 16px rgba(11, 61, 130, 0.06);
+        }
+        .org-node.level-1 {
+            background: linear-gradient(135deg, #062346 0%, #0b3d82 100%);
+            color: #ffffff;
+            border: none;
+            border-top: 4px solid #f59e0b;
+        }
+        .org-node.level-2 {
+            border-top-color: #f59e0b;
+        }
+        .org-node-photo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 8px;
+            border: 2px solid #f59e0b;
+            display: block;
+        }
+        .org-node-role {
+            font-size: 0.69rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+            margin-bottom: 3px;
+        }
+        .org-node-name {
+            font-size: 0.84rem;
+            font-weight: 700;
         }
 
         @media (max-width: 991.98px) {
@@ -261,13 +423,12 @@
             <!-- Isi Halaman -->
             <main class="content-body">
                 <h2 class="fw-bold text-navy mb-1">Pengaturan Profil Sekolah</h2>
-                <p class="text-muted small mb-4">Perbarui informasi resmi, fasilitas, kontak, dan lokasi sekolah.</p>
+                <p class="text-muted small mb-4">Perbarui informasi resmi, struktur organisasi, fasilitas, kontak, dan lokasi sekolah.</p>
 
-                <!-- Baris Atas: Identitas & Profil (Kiri) + Struktur Organisasi & Kontak (Kanan) -->
-                <div class="row g-4 align-items-start mb-4">
-                    <!-- Kolom Kiri: Identitas & Profil -->
+                <!-- Baris 1: Identitas & Profil (Kiri) + Kontak & Lokasi (Kanan) -->
+                <div class="row g-4 align-items-stretch mb-4">
                     <div class="col-lg-7">
-                        <div class="panel-card">
+                        <div class="panel-card h-100">
                             <h5 class="fw-bold text-navy mb-4">Identitas &amp; Profil</h5>
 
                             <form action="profil.html" method="GET">
@@ -288,12 +449,12 @@
 
                                 <div class="mb-3">
                                     <label for="visi" class="form-label-custom">Visi</label>
-                                    <textarea class="form-control form-control-custom" id="visi" name="visi" rows="4">Mencetak generasi penerus bangsa yang berakhlak mulia, berwawasan luas, dan berkontribusi aktif dalam membangun Indonesia yang berdasarkan nilai-nilai Pancasila.</textarea>
+                                    <textarea class="form-control form-control-custom" id="visi" name="visi" rows="3">Mencetak generasi penerus bangsa yang berakhlak mulia, berwawasan luas, dan berkontribusi aktif dalam membangun Indonesia yang berdasarkan nilai-nilai Pancasila.</textarea>
                                 </div>
 
-                                <div class="mb-4 pb-2">
+                                <div class="mb-4">
                                     <label for="misi" class="form-label-custom">Misi</label>
-                                    <textarea class="form-control form-control-custom" id="misi" name="misi" rows="13">1. Membangun karakter peserta didik berdasarkan nilai-nilai Pancasila, seperti gotong royong, keadilan, persatuan, demokrasi, dan lain-lain.
+                                    <textarea class="form-control form-control-custom" id="misi" name="misi" rows="9">1. Membangun karakter peserta didik berdasarkan nilai-nilai Pancasila, seperti gotong royong, keadilan, persatuan, demokrasi, dan lain-lain.
 
 2. Mengembangkan potensi peserta didik secara holistik melalui pendidikan yang berbasis keilmuan, keagamaan, dan kebangsaan.
 
@@ -311,69 +472,254 @@
                         </div>
                     </div>
 
-                    <!-- Kolom Kanan: Struktur Organisasi & Kontak & Lokasi -->
-                    <div class="col-lg-5 d-flex flex-column gap-4">
-                        <!-- Struktur Organisasi -->
-                        <div class="panel-card">
-                            <h5 class="fw-bold text-navy mb-3">Struktur Organisasi</h5>
-                            <p class="text-muted small mb-4">Bagan resmi belum tersedia.</p>
+                    <div class="col-lg-5">
+                        <div class="panel-card h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h5 class="fw-bold text-navy mb-4">Kontak &amp; Lokasi</h5>
 
-                            <form action="profil.html" method="GET" enctype="multipart/form-data">
-                                <label for="bagan_organisasi" class="btn-pill-navy w-100 text-center d-block mb-2" style="cursor: pointer;">
-                                    Unggah bagan resmi
-                                </label>
-                                <input type="file" id="bagan_organisasi" name="bagan_organisasi" accept="image/*,.pdf" class="d-none">
-                                <div id="namaFileBagan" class="small text-navy fw-semibold mb-1"></div>
-                                <div class="text-muted" style="font-size: 0.78rem; line-height: 1.5;">
-                                    Gunakan bagan yang telah disetujui pihak sekolah.
-                                </div>
-                            </form>
-                        </div>
+                                <form action="profil.html" method="GET">
+                                    <div class="mb-3">
+                                        <label for="alamat" class="form-label-custom">Alamat</label>
+                                        <input type="text" class="form-control form-control-custom" id="alamat" name="alamat" value="Dusun Landau Tuan">
+                                    </div>
 
-                        <!-- Kontak & Lokasi -->
-                        <div class="panel-card">
-                            <h5 class="fw-bold text-navy mb-4">Kontak &amp; Lokasi</h5>
+                                    <div class="mb-3">
+                                        <label for="telepon" class="form-label-custom">Telepon resmi</label>
+                                        <input type="text" class="form-control form-control-custom" id="telepon" name="telepon" placeholder="Isi nomor yang terverifikasi">
+                                    </div>
 
-                            <form action="profil.html" method="GET">
-                                <div class="mb-3">
-                                    <label for="alamat" class="form-label-custom">Alamat</label>
-                                    <input type="text" class="form-control form-control-custom" id="alamat" name="alamat" value="Dusun Landau Tuan">
-                                </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label-custom">Email resmi</label>
+                                        <input type="email" class="form-control form-control-custom" id="email" name="email" placeholder="Isi email yang terverifikasi">
+                                    </div>
 
-                                <div class="mb-3">
-                                    <label for="telepon" class="form-label-custom">Telepon resmi</label>
-                                    <input type="text" class="form-control form-control-custom" id="telepon" name="telepon" placeholder="Isi nomor yang terverifikasi">
-                                </div>
+                                    <div class="mb-3">
+                                        <label for="jam_layanan" class="form-label-custom">Jam layanan</label>
+                                        <input type="text" class="form-control form-control-custom" id="jam_layanan" name="jam_layanan" placeholder="Isi jam layanan sekolah">
+                                    </div>
 
-                                <div class="mb-3">
-                                    <label for="email" class="form-label-custom">Email resmi</label>
-                                    <input type="email" class="form-control form-control-custom" id="email" name="email" placeholder="Isi email yang terverifikasi">
-                                </div>
+                                    <div class="mb-4">
+                                        <label for="koordinat_lokasi" class="form-label-custom">Tautan lokasi / koordinat</label>
+                                        <input type="text" class="form-control form-control-custom" id="koordinat_lokasi" name="koordinat_lokasi" placeholder="Isi titik lokasi yang tepat">
+                                    </div>
 
-                                <div class="mb-3">
-                                    <label for="jam_layanan" class="form-label-custom">Jam layanan</label>
-                                    <input type="text" class="form-control form-control-custom" id="jam_layanan" name="jam_layanan" placeholder="Isi jam layanan sekolah">
-                                </div>
-
-                                <div class="mb-4 pb-2">
-                                    <label for="koordinat_lokasi" class="form-label-custom">Tautan lokasi / koordinat</label>
-                                    <input type="text" class="form-control form-control-custom" id="koordinat_lokasi" name="koordinat_lokasi" placeholder="Isi titik lokasi yang tepat">
-                                </div>
-
-                                <button type="submit" name="simpan_kontak" class="btn-pill-navy w-100">Simpan kontak</button>
-                            </form>
+                                    <button type="submit" name="simpan_kontak" class="btn-pill-navy w-100">Simpan kontak</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Baris Bawah: Fasilitas & Media Sosial -->
+                <!-- Baris 2: Struktur Organisasi Sekolah -->
+                <div class="panel-card mb-4">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+                        <div>
+                            <h5 class="fw-bold text-navy mb-1">Struktur Organisasi Sekolah</h5>
+                            <p class="text-muted small mb-0">Tambah jabatan sebanyak yang dibutuhkan, atur tingkatan baris (Tingkat 1–6), dan unggah foto jika tersedia.</p>
+                        </div>
+
+                        <div style="min-width: 260px;">
+                            <label for="bentuk_struktur" class="form-label-custom d-block mb-1">Bentuk tampilan di situs</label>
+                            <select id="bentuk_struktur" name="bentuk_struktur" form="formStruktur" class="form-select form-select-custom">
+                                <option value="hierarki" selected>Bagan Hierarki (Bercabang)</option>
+                                <option value="kartu">Susunan Kartu Pengurus</option>
+                                <option value="gambar">Gambar Bagan Resmi (Upload)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <form action="profil.html" method="POST" enctype="multipart/form-data" id="formStruktur">
+                        <!-- Area Daftar Jabatan -->
+                        <div id="areaDaftarJabatan">
+                            <div class="table-responsive mb-3">
+                                <table class="table align-middle mb-0" style="min-width: 780px;">
+                                    <thead>
+                                        <tr class="text-navy small" style="border-bottom: 2px solid #e2e8f0;">
+                                            <th style="width: 16%;">Foto (Opsional)</th>
+                                            <th style="width: 26%;">Nama Jabatan</th>
+                                            <th style="width: 28%;">Nama Pejabat / Guru</th>
+                                            <th style="width: 22%;">Posisi / Tingkat</th>
+                                            <th style="width: 8%;" class="text-center">Hapus</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tbodyStruktur">
+                                        <!-- Baris 1: Kepala Sekolah -->
+                                        <tr class="struktur-row">
+                                            <td>
+                                                <div class="avatar-upload-wrap">
+                                                    <div class="avatar-thumb" title="Belum ada foto"><i class="bi bi-person"></i></div>
+                                                    <div>
+                                                        <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1" style="font-size: 0.72rem; cursor: pointer;">
+                                                            <i class="bi bi-camera"></i> Foto
+                                                            <input type="file" name="foto_pejabat[]" accept="image/*" class="d-none input-foto">
+                                                        </label>
+                                                        <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1 d-none btn-reset-foto" style="font-size: 0.75rem;" title="Kosongkan foto">&times;</button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="jabatan[]" class="form-control form-control-custom input-jabatan" value="Kepala Sekolah" required>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="nama_pejabat[]" class="form-control form-control-custom input-nama" value="Yohanes, S.Pd." required>
+                                            </td>
+                                            <td>
+                                                <select name="tingkat_jabatan[]" class="form-select form-select-custom input-tingkat">
+                                                    <option value="1" selected>Tingkat 1 (Puncak)</option>
+                                                    <option value="2">Tingkat 2</option>
+                                                    <option value="3">Tingkat 3</option>
+                                                    <option value="4">Tingkat 4</option>
+                                                    <option value="5">Tingkat 5</option>
+                                                    <option value="6">Tingkat 6</option>
+                                                </select>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hapus-baris"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Baris 2: Operator Sekolah -->
+                                        <tr class="struktur-row">
+                                            <td>
+                                                <div class="avatar-upload-wrap">
+                                                    <div class="avatar-thumb" title="Belum ada foto"><i class="bi bi-person"></i></div>
+                                                    <div>
+                                                        <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1" style="font-size: 0.72rem; cursor: pointer;">
+                                                            <i class="bi bi-camera"></i> Foto
+                                                            <input type="file" name="foto_pejabat[]" accept="image/*" class="d-none input-foto">
+                                                        </label>
+                                                        <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1 d-none btn-reset-foto" style="font-size: 0.75rem;" title="Kosongkan foto">&times;</button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="jabatan[]" class="form-control form-control-custom input-jabatan" value="Operator Sekolah" required>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="nama_pejabat[]" class="form-control form-control-custom input-nama" value="Martha Susanti, S.Pd." required>
+                                            </td>
+                                            <td>
+                                                <select name="tingkat_jabatan[]" class="form-select form-select-custom input-tingkat">
+                                                    <option value="1">Tingkat 1 (Puncak)</option>
+                                                    <option value="2" selected>Tingkat 2</option>
+                                                    <option value="3">Tingkat 3</option>
+                                                    <option value="4">Tingkat 4</option>
+                                                    <option value="5">Tingkat 5</option>
+                                                    <option value="6">Tingkat 6</option>
+                                                </select>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hapus-baris"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Baris 3: Bendahara BOS -->
+                                        <tr class="struktur-row">
+                                            <td>
+                                                <div class="avatar-upload-wrap">
+                                                    <div class="avatar-thumb" title="Belum ada foto"><i class="bi bi-person"></i></div>
+                                                    <div>
+                                                        <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1" style="font-size: 0.72rem; cursor: pointer;">
+                                                            <i class="bi bi-camera"></i> Foto
+                                                            <input type="file" name="foto_pejabat[]" accept="image/*" class="d-none input-foto">
+                                                        </label>
+                                                        <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1 d-none btn-reset-foto" style="font-size: 0.75rem;" title="Kosongkan foto">&times;</button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="jabatan[]" class="form-control form-control-custom input-jabatan" value="Bendahara BOS" required>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="nama_pejabat[]" class="form-control form-control-custom input-nama" value="Pengelola Keuangan" required>
+                                            </td>
+                                            <td>
+                                                <select name="tingkat_jabatan[]" class="form-select form-select-custom input-tingkat">
+                                                    <option value="1">Tingkat 1 (Puncak)</option>
+                                                    <option value="2" selected>Tingkat 2</option>
+                                                    <option value="3">Tingkat 3</option>
+                                                    <option value="4">Tingkat 4</option>
+                                                    <option value="5">Tingkat 5</option>
+                                                    <option value="6">Tingkat 6</option>
+                                                </select>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hapus-baris"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+
+                                        <!-- Baris 4: Guru Kelas I - VI -->
+                                        <tr class="struktur-row">
+                                            <td>
+                                                <div class="avatar-upload-wrap">
+                                                    <div class="avatar-thumb" title="Belum ada foto"><i class="bi bi-person"></i></div>
+                                                    <div>
+                                                        <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1" style="font-size: 0.72rem; cursor: pointer;">
+                                                            <i class="bi bi-camera"></i> Foto
+                                                            <input type="file" name="foto_pejabat[]" accept="image/*" class="d-none input-foto">
+                                                        </label>
+                                                        <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1 d-none btn-reset-foto" style="font-size: 0.75rem;" title="Kosongkan foto">&times;</button>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="jabatan[]" class="form-control form-control-custom input-jabatan" value="Wali Kelas I - VI" required>
+                                            </td>
+                                            <td>
+                                                <input type="text" name="nama_pejabat[]" class="form-control form-control-custom input-nama" value="Dewan Guru SDN 18 Pandan" required>
+                                            </td>
+                                            <td>
+                                                <select name="tingkat_jabatan[]" class="form-select form-select-custom input-tingkat">
+                                                    <option value="1">Tingkat 1 (Puncak)</option>
+                                                    <option value="2">Tingkat 2</option>
+                                                    <option value="3" selected>Tingkat 3</option>
+                                                    <option value="4">Tingkat 4</option>
+                                                    <option value="5">Tingkat 5</option>
+                                                    <option value="6">Tingkat 6</option>
+                                                </select>
+                                            </td>
+                                            <td class="text-center">
+                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hapus-baris"><i class="bi bi-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+                                <button type="button" id="btnTambahJabatan" class="btn-pill-soft">
+                                    <i class="bi bi-plus-circle me-1"></i> Tambah Jabatan
+                                </button>
+                                <small class="text-muted">Pilih tingkat yang sama (misal Tingkat 3) agar jabatan tampil sejajar menyamping.</small>
+                            </div>
+                        </div>
+
+                        <!-- Area Upload Gambar Bagan Resmi -->
+                        <div id="areaUploadBagan" class="mb-4 d-none">
+                            <div class="p-4 rounded-4" style="background-color: #eef3fa;">
+                                <label for="bagan_organisasi" class="form-label-custom d-block">Unggah Gambar Bagan Struktur Organisasi</label>
+                                <input type="file" id="bagan_organisasi" name="bagan_organisasi" accept="image/*,.pdf" class="form-control bg-white rounded-3">
+                                <small class="text-muted d-block mt-2">Format disarankan: JPG, PNG, atau PDF beresolusi jelas.</small>
+                            </div>
+                        </div>
+
+                        <!-- Pratinjau Tampilan Otomatis -->
+                        <div class="mb-4">
+                            <div class="small fw-bold text-navy mb-2">Pratinjau Tampilan di Halaman Profil:</div>
+                            <div class="org-preview-box" id="previewStruktur"></div>
+                        </div>
+
+                        <button type="submit" name="simpan_struktur" class="btn-pill-navy">Simpan struktur organisasi</button>
+                    </form>
+                </div>
+
+                <!-- Baris 3: Fasilitas & Media Sosial -->
                 <div class="panel-card">
                     <h5 class="fw-bold text-navy mb-4">Fasilitas &amp; Media Sosial</h5>
 
                     <div class="row g-4">
-                        <!-- Kolom Kiri: Fasilitas -->
                         <div class="col-lg-6">
-                            <form action="profil.html" method="GET" enctype="multipart/form-data">
+                            <form action="profil.html" method="POST" enctype="multipart/form-data">
                                 <div class="mb-3">
                                     <label for="nama_fasilitas" class="form-label-custom">Nama fasilitas</label>
                                     <input type="text" class="form-control form-control-custom" id="nama_fasilitas" name="nama_fasilitas" placeholder="Masukkan nama fasilitas">
@@ -384,15 +730,12 @@
                                     <input type="text" class="form-control form-control-custom" id="deskripsi_fasilitas" name="deskripsi_fasilitas" placeholder="Lengkapi informasi sarana dan prasarana">
                                 </div>
 
-                                <div class="d-flex flex-column align-items-start gap-3">
-                                    <button type="submit" name="simpan_fasilitas" class="btn-pill-navy" style="min-width: 240px;">Simpan fasilitas</button>
-                                </div>
+                                <button type="submit" name="simpan_fasilitas" class="btn-pill-navy" style="min-width: 240px;">Simpan fasilitas</button>
                             </form>
                         </div>
 
-                        <!-- Kolom Kanan: Media Sosial & Upload Foto Fasilitas -->
                         <div class="col-lg-6">
-                            <form action="profil.html" method="GET">
+                            <form action="profil.html" method="POST" enctype="multipart/form-data">
                                 <div class="mb-4">
                                     <label for="tautan_tiktok" class="form-label-custom">Tautan TikTok resmi</label>
                                     <input type="url" class="form-control form-control-custom" id="tautan_tiktok" name="tautan_tiktok" placeholder="Alamat akun resmi sekolah">
@@ -420,17 +763,206 @@
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Tampilkan nama file Bagan Organisasi yang dipilih
-        document.getElementById('bagan_organisasi').addEventListener('change', function () {
-            const label = document.getElementById('namaFileBagan');
-            label.textContent = this.files.length > 0 ? 'File dipilih: ' + this.files[0].name : '';
+        const tbodyStruktur = document.getElementById('tbodyStruktur');
+        const btnTambahJabatan = document.getElementById('btnTambahJabatan');
+        const bentukStruktur = document.getElementById('bentuk_struktur');
+        const areaDaftarJabatan = document.getElementById('areaDaftarJabatan');
+        const areaUploadBagan = document.getElementById('areaUploadBagan');
+        const previewStruktur = document.getElementById('previewStruktur');
+
+        function renderPreviewStruktur() {
+            const mode = bentukStruktur.value;
+
+            if (mode === 'gambar') {
+                areaDaftarJabatan.classList.add('d-none');
+                areaUploadBagan.classList.remove('d-none');
+                const fileBagan = document.getElementById('bagan_organisasi').files[0];
+                previewStruktur.innerHTML = fileBagan
+                    ? `<div class="text-center text-navy fw-semibold small"><i class="bi bi-file-earmark-image fs-4 d-block mb-1"></i>File bagan siap diunggah: ${fileBagan.name}</div>`
+                    : `<div class="text-center text-muted small">Mode Gambar Bagan dipilih. Silakan unggah file bagan resmi sekolah di atas.</div>`;
+                return;
+            }
+
+            areaDaftarJabatan.classList.remove('d-none');
+            areaUploadBagan.classList.add('d-none');
+
+            const rows = Array.from(tbodyStruktur.querySelectorAll('.struktur-row'));
+            const items = rows.map(row => {
+                const imgEl = row.querySelector('.avatar-thumb img');
+                return {
+                    jabatan: row.querySelector('.input-jabatan').value.trim() || 'Jabatan',
+                    nama: row.querySelector('.input-nama').value.trim() || '-',
+                    tingkat: row.querySelector('.input-tingkat').value,
+                    fotoSrc: imgEl ? imgEl.src : ''
+                };
+            });
+
+            if (items.length === 0) {
+                previewStruktur.innerHTML = '<div class="text-center text-muted small">Belum ada jabatan. Klik "+ Tambah Jabatan" untuk mengisi.</div>';
+                return;
+            }
+
+            const buatKotak = (item, extraClass = '') => {
+                const fotoHtml = item.fotoSrc
+                    ? `<img src="${item.fotoSrc}" alt="${item.nama}" class="org-node-photo">`
+                    : '';
+                return `
+                    <div class="org-node ${extraClass}">
+                        ${fotoHtml}
+                        <div class="org-node-role">${item.jabatan}</div>
+                        <div class="org-node-name">${item.nama}</div>
+                    </div>
+                `;
+            };
+
+            if (mode === 'kartu') {
+                previewStruktur.innerHTML = `
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        ${items.map(item => buatKotak(item)).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            // Mode Bagan Hierarki Bercabang & Tersambung Penuh (Tingkat 1 - 6)
+            const activeLevels = ['1', '2', '3', '4', '5', '6']
+                .map(lv => ({ lv, list: items.filter(i => i.tingkat === lv) }))
+                .filter(group => group.list.length > 0);
+
+            let html = '<div class="org-tree">';
+
+            activeLevels.forEach((group, idx) => {
+                const hasNext = idx < activeLevels.length - 1;
+                const isFirst = idx === 0;
+                const extraCls = group.lv === '1' ? 'level-1' : (group.lv === '2' ? 'level-2' : '');
+
+                if (group.list.length === 1) {
+                    html += buatKotak(group.list[0], extraCls);
+                } else {
+                    const rowClass = isFirst ? 'org-branch-row no-top-stem' : 'org-branch-row';
+                    html += `
+                        <div class="${rowClass}">
+                            ${group.list.map(item => `
+                                <div class="org-branch-col">
+                                    ${buatKotak(item, extraCls)}
+                                    ${hasNext ? '<div class="org-node-down"></div>' : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    if (hasNext) {
+                        const barWidth = Math.max(220, (group.list.length - 1) * 235);
+                        html += `<div class="org-bottom-bar" style="width: ${barWidth}px;"></div>`;
+                    }
+                }
+
+                if (hasNext) {
+                    html += '<div class="org-stem-down"></div>';
+                }
+            });
+
+            html += '</div>';
+            previewStruktur.innerHTML = html;
+        }
+
+        // Tambah Baris Jabatan Baru
+        btnTambahJabatan.addEventListener('click', function () {
+            const tr = document.createElement('tr');
+            tr.className = 'struktur-row';
+            tr.innerHTML = `
+                <td>
+                    <div class="avatar-upload-wrap">
+                        <div class="avatar-thumb" title="Belum ada foto"><i class="bi bi-person"></i></div>
+                        <div>
+                            <label class="btn btn-sm btn-outline-primary rounded-pill px-2 py-1" style="font-size: 0.72rem; cursor: pointer;">
+                                <i class="bi bi-camera"></i> Foto
+                                <input type="file" name="foto_pejabat[]" accept="image/*" class="d-none input-foto">
+                            </label>
+                            <button type="button" class="btn btn-link btn-sm text-danger p-0 ms-1 d-none btn-reset-foto" style="font-size: 0.75rem;" title="Kosongkan foto">&times;</button>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <input type="text" name="jabatan[]" class="form-control form-control-custom input-jabatan" placeholder="Nama jabatan" required>
+                </td>
+                <td>
+                    <input type="text" name="nama_pejabat[]" class="form-control form-control-custom input-nama" placeholder="Nama pejabat / guru" required>
+                </td>
+                <td>
+                    <select name="tingkat_jabatan[]" class="form-select form-select-custom input-tingkat">
+                        <option value="1">Tingkat 1 (Puncak)</option>
+                        <option value="2">Tingkat 2</option>
+                        <option value="3" selected>Tingkat 3</option>
+                        <option value="4">Tingkat 4</option>
+                        <option value="5">Tingkat 5</option>
+                        <option value="6">Tingkat 6</option>
+                    </select>
+                </td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-hapus-baris"><i class="bi bi-trash"></i></button>
+                </td>
+            `;
+            tbodyStruktur.appendChild(tr);
+            renderPreviewStruktur();
         });
 
-        // Tampilkan nama file Foto Fasilitas yang dipilih
+        // Hapus Baris & Reset Foto
+        tbodyStruktur.addEventListener('click', function (e) {
+            const btnHapus = e.target.closest('.btn-hapus-baris');
+            if (btnHapus) {
+                const rows = tbodyStruktur.querySelectorAll('.struktur-row');
+                if (rows.length > 1) {
+                    btnHapus.closest('.struktur-row').remove();
+                    renderPreviewStruktur();
+                } else {
+                    alert('Minimal harus terdapat 1 jabatan dalam struktur organisasi.');
+                }
+            }
+
+            const btnReset = e.target.closest('.btn-reset-foto');
+            if (btnReset) {
+                const row = btnReset.closest('.struktur-row');
+                row.querySelector('.input-foto').value = '';
+                row.querySelector('.avatar-thumb').innerHTML = '<i class="bi bi-person"></i>';
+                btnReset.classList.add('d-none');
+                renderPreviewStruktur();
+            }
+        });
+
+        // Preview Foto Saat Dipilih
+        tbodyStruktur.addEventListener('change', function (e) {
+            if (e.target.classList.contains('input-foto')) {
+                const file = e.target.files[0];
+                const row = e.target.closest('.struktur-row');
+                const thumb = row.querySelector('.avatar-thumb');
+                const btnReset = row.querySelector('.btn-reset-foto');
+
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        thumb.innerHTML = `<img src="${ev.target.result}" alt="Foto">`;
+                        btnReset.classList.remove('d-none');
+                        renderPreviewStruktur();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } else {
+                renderPreviewStruktur();
+            }
+        });
+
+        tbodyStruktur.addEventListener('input', renderPreviewStruktur);
+        bentukStruktur.addEventListener('change', renderPreviewStruktur);
+        document.getElementById('bagan_organisasi').addEventListener('change', renderPreviewStruktur);
+
+        // Tampilkan nama file Foto Fasilitas
         document.getElementById('foto_fasilitas').addEventListener('change', function () {
             const label = document.getElementById('namaFileFasilitas');
             label.textContent = this.files.length > 0 ? this.files[0].name : '';
         });
+
+        // Jalankan pratinjau awal
+        renderPreviewStruktur();
     </script>
 </body>
 </html>

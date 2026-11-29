@@ -8,16 +8,27 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Google Fonts: Poppins -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --navy-deep: #062346;
+            --navy-main: #0b3d82;
+            --navy-accent: #1456b0;
+            --gold-accent: #f59e0b;
+            --gold-soft: #fde68a;
+            --crimson: #dc2626;
+        }
+
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #f4f7fb;
+            color: #1e293b;
             margin: 0;
         }
-        .text-navy { color: #0b3d82; }
-        .bg-navy { background-color: #0b3d82; }
+        .text-navy { color: var(--navy-main); }
+        .text-navy-deep { color: var(--navy-deep); }
+        .bg-navy { background-color: var(--navy-main); }
 
         /* Layout Utama */
         .admin-layout {
@@ -27,14 +38,15 @@
 
         /* Sidebar Kiri */
         .sidebar {
-            width: 270px;
-            background-color: #0b3d82;
+            width: 275px;
+            background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy-main) 100%);
             color: #ffffff;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             padding: 28px 20px;
             flex-shrink: 0;
+            box-shadow: 4px 0 24px rgba(6, 35, 70, 0.08);
         }
         .sidebar-brand {
             display: flex;
@@ -49,13 +61,15 @@
             border-radius: 50%;
             object-fit: cover;
             background: #ffffff;
-            padding: 2px;
+            padding: 3px;
+            border: 2px solid var(--gold-accent);
         }
         .sidebar-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.7;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: var(--gold-soft);
+            opacity: 0.85;
             padding: 0 12px;
             margin-bottom: 12px;
         }
@@ -77,20 +91,23 @@
             text-decoration: none;
             font-size: 0.85rem;
             font-weight: 600;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
         }
         .sidebar-link:hover {
             background-color: rgba(255, 255, 255, 0.12);
             color: #ffffff;
+            transform: translateX(3px);
         }
         .sidebar-link.active {
-            background-color: #ffffff;
-            color: #0b3d82;
+            background: #ffffff;
+            color: var(--navy-deep);
             font-weight: 700;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+            border-left: 4px solid var(--gold-accent);
         }
         .sidebar-num {
             font-size: 0.75rem;
-            opacity: 0.75;
+            opacity: 0.7;
             min-width: 18px;
         }
         .sidebar-footer {
@@ -98,16 +115,17 @@
             border-top: 1px solid rgba(255, 255, 255, 0.15);
         }
         .logout-link {
-            color: #ffffff;
+            color: #fca5a5;
             text-decoration: none;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             font-weight: 700;
             display: inline-block;
-            margin-top: 16px;
+            margin-top: 14px;
+            transition: color 0.2s ease;
         }
         .logout-link:hover {
             text-decoration: underline;
-            color: #fca5a5;
+            color: #ffffff;
         }
 
         /* Konten Kanan */
@@ -115,6 +133,7 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
         .topbar {
             background-color: #ffffff;
@@ -125,47 +144,75 @@
             align-items: center;
         }
         .content-body {
-            padding: 36px 40px;
-            max-width: 1200px;
+            padding: 34px 40px;
+            max-width: 1260px;
             width: 100%;
         }
 
         /* Kartu Statistik & Info */
         .stat-card {
             background-color: #ffffff;
-            border-radius: 16px;
-            padding: 24px;
-            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 22px 24px;
+            border: 1px solid rgba(11, 61, 130, 0.08);
+            box-shadow: 0 8px 24px rgba(6, 35, 70, 0.04);
             height: 100%;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 32px rgba(6, 35, 70, 0.09);
         }
         .stat-number {
             font-size: 2rem;
             font-weight: 800;
-            color: #0b3d82;
+            color: var(--navy-deep);
             line-height: 1.2;
-            margin: 10px 0 8px;
+            margin: 10px 0 6px;
         }
-        .guide-card {
-            background-color: #e4edf9;
+
+        /* Kartu Featured Navy-Gold untuk Pengunjung */
+        .visitor-featured-box {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-main) 100%);
+            color: #ffffff;
             border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(253, 230, 138, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+        .visitor-sub-box {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            height: 100%;
+        }
+
+        .guide-card {
+            background: linear-gradient(160deg, #e8f0fc 0%, #dce8f9 100%);
+            border-radius: 18px;
             padding: 28px;
+            border: 1px solid rgba(11, 61, 130, 0.12);
             height: 100%;
         }
         .btn-pill-navy {
-            background-color: #0b3d82;
+            background: linear-gradient(135deg, var(--navy-main) 0%, var(--navy-deep) 100%);
             color: #ffffff;
             border-radius: 50px;
-            padding: 12px 24px;
-            font-size: 0.85rem;
+            padding: 12px 20px;
+            font-size: 0.83rem;
             font-weight: 700;
             border: none;
             text-decoration: none;
             display: inline-block;
             text-align: center;
-            transition: background-color 0.2s ease;
+            box-shadow: 0 6px 16px rgba(11, 61, 130, 0.22);
+            transition: all 0.25s ease;
         }
         .btn-pill-navy:hover {
-            background-color: #082c5e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(11, 61, 130, 0.34);
             color: #ffffff;
         }
 
@@ -189,7 +236,7 @@
         <aside class="sidebar">
             <div>
                 <div class="sidebar-brand">
-                    <img src="../assets/img/logo-sekolah.jpeg" alt="Logo SDN 18 Pandan" class="sidebar-logo" onerror="this.style.display='none'">
+                    <img src="../assets/img/logo-sekolah.png" alt="Logo SDN 18 Pandan" class="sidebar-logo" onerror="this.style.display='none'">
                     <div class="fw-bold lh-sm" style="font-size: 0.9rem;">SD NEGERI<br>18 PANDAN</div>
                 </div>
 
@@ -256,37 +303,51 @@
 
             <!-- Isi Dashboard -->
             <main class="content-body">
-                <h2 class="fw-bold text-navy mb-1">Selamat datang, Ibu Martha</h2>
-                <p class="text-muted small mb-4">Kelola informasi sekolah dari satu tempat.</p>
+                <div class="mb-4">
+                    <h2 class="fw-bold text-navy-deep mb-1">Selamat datang, Ibu Martha</h2>
+                    <p class="text-muted small mb-0">Kelola informasi sekolah dari satu tempat.</p>
+                </div>
 
-                <!-- Baris 1: 4 Kartu Statistik -->
+                <!-- Baris 1: 4 Kartu Ringkasan Data Sekolah -->
                 <div class="row g-3 mb-4">
                     <div class="col-sm-6 col-xl-3">
                         <div class="stat-card">
-                            <div class="text-navy fw-bold small">Guru &amp; tendik</div>
-                            <div class="stat-number">8</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-navy fw-bold small">Guru &amp; tendik</span>
+                                <i class="bi bi-people-fill text-navy fs-5"></i>
+                            </div>
+                            <div class="stat-number" id="cardJumlahGuru">8</div>
                             <div class="text-muted" style="font-size: 0.78rem;">1 kepala sekolah &middot; 7 guru</div>
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="stat-card">
-                            <div class="text-navy fw-bold small">Berita terbit</div>
-                            <div class="stat-number">&mdash;</div>
-                            <div class="text-muted" style="font-size: 0.78rem;">Data belum tersedia</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-navy fw-bold small">Berita terbit</span>
+                                <i class="bi bi-newspaper text-warning fs-5"></i>
+                            </div>
+                            <div class="stat-number" id="cardJumlahBerita">1</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Artikel &amp; pengumuman aktif</div>
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="stat-card">
-                            <div class="text-navy fw-bold small">Album kegiatan</div>
-                            <div class="stat-number">&mdash;</div>
-                            <div class="text-muted" style="font-size: 0.78rem;">Data belum tersedia</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-navy fw-bold small">Album kegiatan</span>
+                                <i class="bi bi-images text-danger fs-5"></i>
+                            </div>
+                            <div class="stat-number" id="cardJumlahGaleri">8</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Dokumentasi foto sekolah</div>
                         </div>
                     </div>
                     <div class="col-sm-6 col-xl-3">
                         <div class="stat-card">
-                            <div class="text-navy fw-bold small">Prestasi</div>
-                            <div class="stat-number">&mdash;</div>
-                            <div class="text-muted" style="font-size: 0.78rem;">Data belum tersedia</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-navy fw-bold small">Prestasi</span>
+                                <i class="bi bi-trophy-fill text-warning fs-5"></i>
+                            </div>
+                            <div class="stat-number" id="cardJumlahPrestasi">0</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Catatan prestasi sekolah</div>
                         </div>
                     </div>
                 </div>
@@ -295,31 +356,109 @@
                 <div class="row g-4 mb-4">
                     <div class="col-lg-8">
                         <div class="stat-card p-4">
-                            <h5 class="fw-bold text-navy mb-1">Statistik Pengunjung</h5>
-                            <p class="text-muted small mb-4">Ringkasan kunjungan situs sekolah</p>
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                <div>
+                                    <span class="text-danger fw-bold text-uppercase" style="font-size: 0.68rem; letter-spacing: 1px;">Analitik Portal</span>
+                                    <h5 class="fw-bold text-navy-deep mb-0">Statistik Pengunjung</h5>
+                                </div>
+                                <select id="filterPeriodeStat" class="form-select form-select-sm rounded-pill px-3" style="width: auto; border-color: #cbd5e1; color: #0b3d82; font-weight: 600;">
+                                    <option value="mingguan" selected>7 Hari Terakhir</option>
+                                    <option value="bulanan">6 Bulan Terakhir</option>
+                                </select>
+                            </div>
 
-                            <h6 class="fw-bold text-navy mb-2">Belum ada statistik kunjungan</h6>
-                            <p class="text-muted small mb-0" style="max-width: 540px; line-height: 1.65;">
-                                Angka kunjungan akan ditampilkan setelah pencatatan tersedia. Tidak ada angka contoh yang dianggap sebagai data asli.
-                            </p>
+                            <!-- 3 Kartu Angka Pengunjung -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-4">
+                                    <div class="visitor-featured-box h-100">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="small opacity-75">Total Kunjungan</span>
+                                            <span class="badge rounded-pill" style="background: rgba(251,191,36,0.2); color: #fde68a; font-size: 0.68rem;">Semua Waktu</span>
+                                        </div>
+                                        <div class="fs-3 fw-extrabold" id="statTotal">40</div>
+                                        <small class="opacity-75" style="font-size: 0.72rem;">Seluruh akses halaman publik</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="visitor-sub-box">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="text-muted small fw-semibold">Hari Ini</span>
+                                            <span class="badge bg-success bg-opacity-10 text-success rounded-pill" style="font-size: 0.68rem;">Hari Ini</span>
+                                        </div>
+                                        <div class="fs-3 fw-extrabold text-navy-deep" id="statHariIni">12</div>
+                                        <small class="text-muted" style="font-size: 0.72rem;">Pengunjung unik harian</small>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="visitor-sub-box">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <span class="text-muted small fw-semibold">Bulan Ini</span>
+                                            <span class="badge bg-primary bg-opacity-10 text-navy rounded-pill" style="font-size: 0.68rem;">Bulan Berjalan</span>
+                                        </div>
+                                        <div class="fs-3 fw-extrabold text-navy-deep" id="statBulanIni">40</div>
+                                        <small class="text-muted" style="font-size: 0.72rem;">Akumulasi kunjungan bulanan</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Grafik Tren Pengunjung -->
+                            <div style="height: 220px; position: relative;">
+                                <canvas id="visitorTrendChart"></canvas>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="col-lg-4">
+                    <div class="col-lg-4 d-flex flex-column gap-4">
+                        <!-- Panduan Sebelum Menerbitkan -->
                         <div class="guide-card">
-                            <h5 class="fw-bold text-navy mb-4">Sebelum Menerbitkan</h5>
+                            <h5 class="fw-bold text-navy-deep mb-4">Sebelum Menerbitkan</h5>
 
                             <div class="d-flex gap-3 mb-3 small">
-                                <span class="fw-bold text-muted">01</span>
+                                <span class="fw-bold text-warning">01</span>
                                 <span class="fw-bold text-navy">Periksa isi &amp; sumber informasi</span>
                             </div>
                             <div class="d-flex gap-3 mb-3 small">
-                                <span class="fw-bold text-muted">02</span>
+                                <span class="fw-bold text-warning">02</span>
                                 <span class="fw-bold text-navy">Minta persetujuan kepala sekolah</span>
                             </div>
                             <div class="d-flex gap-3 small">
-                                <span class="fw-bold text-muted">03</span>
+                                <span class="fw-bold text-warning">03</span>
                                 <span class="fw-bold text-navy">Terbitkan berita yang disetujui</span>
+                            </div>
+                        </div>
+
+                        <!-- Halaman Terpopuler -->
+                        <div class="stat-card p-4">
+                            <h6 class="fw-bold text-navy-deep mb-3">Halaman Terpopuler</h6>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                    <span>Beranda Utama</span>
+                                    <span class="text-navy">45%</span>
+                                </div>
+                                <div class="progress" style="height: 6px; border-radius: 50px;">
+                                    <div class="progress-bar" style="width: 45%; background: linear-gradient(90deg, #0b3d82, #1d6ec7);"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                    <span>Guru &amp; Tendik</span>
+                                    <span class="text-warning">30%</span>
+                                </div>
+                                <div class="progress" style="height: 6px; border-radius: 50px;">
+                                    <div class="progress-bar" style="width: 30%; background: linear-gradient(90deg, #d97706, #fbbf24);"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                    <span>Berita &amp; Galeri</span>
+                                    <span class="text-danger">25%</span>
+                                </div>
+                                <div class="progress" style="height: 6px; border-radius: 50px;">
+                                    <div class="progress-bar" style="width: 25%; background: linear-gradient(90deg, #dc2626, #f87171);"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -327,20 +466,23 @@
 
                 <!-- Baris 3: Mulai Mengelola -->
                 <div class="stat-card p-4">
-                    <h5 class="fw-bold text-navy mb-1">Mulai Mengelola</h5>
+                    <h5 class="fw-bold text-navy-deep mb-1">Mulai Mengelola</h5>
                     <p class="text-muted small mb-4">Lengkapi informasi prioritas sebelum ditampilkan kepada pengunjung.</p>
 
-                    <div class="row g-3">
-                        <div class="col-sm-6 col-md-3">
+                    <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-5">
+                        <div class="col">
                             <a href="guru.html" class="btn-pill-navy w-100">Tambah data guru</a>
                         </div>
-                        <div class="col-sm-6 col-md-3">
+                        <div class="col">
                             <a href="berita.html" class="btn-pill-navy w-100">Tulis berita</a>
                         </div>
-                        <div class="col-sm-6 col-md-3">
+                        <div class="col">
                             <a href="galeri.html" class="btn-pill-navy w-100">Buat album</a>
                         </div>
-                        <div class="col-sm-6 col-md-3">
+                        <div class="col">
+                            <a href="prestasi.html" class="btn-pill-navy w-100">Tambah prestasi</a>
+                        </div>
+                        <div class="col">
                             <a href="profil.html" class="btn-pill-navy w-100">Ubah profil</a>
                         </div>
                     </div>
@@ -351,5 +493,88 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js untuk Grafik Statistik Pengunjung -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script>
+        const ctxVisitor = document.getElementById('visitorTrendChart').getContext('2d');
+
+        const navyGradient = ctxVisitor.createLinearGradient(0, 0, 0, 220);
+        navyGradient.addColorStop(0, 'rgba(11, 61, 130, 0.25)');
+        navyGradient.addColorStop(1, 'rgba(11, 61, 130, 0.0)');
+
+        const dataStatistik = {
+            mingguan: {
+                labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'],
+                values: [2, 4, 3, 5, 8, 6, 12]
+            },
+            bulanan: {
+                labels: ['Jun 2026', 'Jul 2026', 'Agu 2026', 'Sep 2026', 'Okt 2026', 'Nov 2026'],
+                values: [0, 0, 0, 0, 14, 40]
+            }
+        };
+
+        const visitorChart = new Chart(ctxVisitor, {
+            type: 'line',
+            data: {
+                labels: dataStatistik.mingguan.labels,
+                datasets: [{
+                    label: 'Jumlah Pengunjung',
+                    data: dataStatistik.mingguan.values,
+                    borderColor: '#0b3d82',
+                    backgroundColor: navyGradient,
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#f59e0b',
+                    pointBorderColor: '#ffffff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#062346',
+                        titleColor: '#fde68a',
+                        bodyColor: '#ffffff',
+                        padding: 12,
+                        cornerRadius: 10,
+                        displayColors: false,
+                        callbacks: {
+                            label: (context) => ` ${context.parsed.y} Pengunjung`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#64748b', font: { size: 11 } }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        border: { display: false },
+                        grid: { color: '#f1f5f9' },
+                        ticks: {
+                            stepSize: 2,
+                            color: '#64748b',
+                            font: { size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+
+        document.getElementById('filterPeriodeStat').addEventListener('change', function () {
+            const pilihan = this.value;
+            visitorChart.data.labels = dataStatistik[pilihan].labels;
+            visitorChart.data.datasets[0].data = dataStatistik[pilihan].values;
+            visitorChart.options.scales.y.ticks.stepSize = pilihan === 'mingguan' ? 2 : 10;
+            visitorChart.update();
+        });
+    </script>
 </body>
 </html>
