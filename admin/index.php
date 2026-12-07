@@ -8,7 +8,15 @@ require_once __DIR__ . '/../config/koneksi.php';
 if (!sudah_login()) {
     redirect(BASE_URL . '/admin/login.php');
 }
-
+/* Statistik pengunjung */
+$pengunjung_hari_ini = $pengunjung_bulan_ini = $total_pengunjung = 0;
+try {
+    $pengunjung_hari_ini  = (int)$pdo->query("SELECT COALESCE(SUM(jumlah_pengunjung),0) FROM statistik_pengunjung WHERE tanggal = CURDATE()")->fetchColumn();
+    $pengunjung_bulan_ini = (int)$pdo->query("SELECT COALESCE(SUM(jumlah_pengunjung),0) FROM statistik_pengunjung WHERE YEAR(tanggal) = YEAR(CURDATE()) AND MONTH(tanggal) = MONTH(CURDATE())")->fetchColumn();
+    $total_pengunjung     = (int)$pdo->query("SELECT COALESCE(SUM(jumlah_pengunjung),0) FROM statistik_pengunjung")->fetchColumn();
+} catch (Throwable $e) {
+    error_log('Statistik pengunjung gagal: ' . $e->getMessage());
+}
 function h($v): string
 {
     return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
@@ -141,7 +149,23 @@ $menu = [
         </a>
       <?php endforeach; ?>
     </section>
-
+<section class="grid">
+      <div class="kartu">
+        <div class="ikon">👥</div>
+        <div class="angka"><?= (int)$pengunjung_hari_ini ?></div>
+        <div class="label">Pengunjung Hari Ini</div>
+      </div>
+      <div class="kartu">
+        <div class="ikon">📅</div>
+        <div class="angka"><?= (int)$pengunjung_bulan_ini ?></div>
+        <div class="label">Pengunjung Bulan Ini</div>
+      </div>
+      <div class="kartu">
+        <div class="ikon">📈</div>
+        <div class="angka"><?= (int)$total_pengunjung ?></div>
+        <div class="label">Total Kunjungan</div>
+      </div>
+    </section>
     <section class="panel">
       <h3>Berita Terbaru</h3>
       <?php if ($beritaTerbaru): ?>
