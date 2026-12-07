@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Berita - SD Negeri 18 Pandan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; }
+        .bg-navy { background-color: #0b4a8f; }
+        .text-navy { color: #0b4a8f; }
+        .btn-red { background-color: #dc2626; color: white; border-radius: 50px; }
+        .btn-red:hover { background-color: #b91c1c; color: white; }
+        .page-header { background-color: #eef4fb; padding: 40px 0 30px; }
+        .red-line { width: 48px; height: 4px; background-color: #dc2626; border-radius: 2px; margin-top: 12px; }
+        .detail-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px; height: 100%; }
+        .detail-card img.cover { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 24px; }
+        .btn-soft-blue { background-color: #dce8f8; color: #0b4a8f; border-radius: 50px; font-weight: 600; transition: background-color 0.2s ease; }
+        .btn-soft-blue:hover { background-color: #c7dbf5; color: #08376b; }
+        .sidebar-soft { background-color: #e2ecf9; border-radius: 16px; padding: 28px; }
+        .sidebar-navy { background-color: #0b4a8f; color: white; border-radius: 16px; padding: 28px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-navy text-white py-2 small">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <div class="fw-semibold">INFORMASI SD NEGERI 18 PANDAN</div>
+            <div class="opacity-90">Dusun Landau Tuan &bull; NPSN 30102756</div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/img/logo-sekolah.jpeg" alt="Logo SDN 18 Pandan" width="48" height="48" class="me-2" onerror="this.style.display='none'">
+                <div>
+                    <div class="fw-bold text-navy lh-1" style="font-size: 1.05rem;">SD NEGERI 18 PANDAN</div>
+                    <small class="text-muted fst-italic" style="font-size: 0.75rem;">Berilmu, Berkarakter, Berprestasi</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 fw-medium small">
+                    <li class="nav-item"><a class="nav-link" href="index.html">BERANDA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profil.html">PROFIL</a></li>
+                    <li class="nav-item"><a class="nav-link active text-danger fw-bold border-bottom border-danger border-2" href="berita.html">BERITA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">GALERI</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-red btn-sm px-4 fw-semibold" href="kontak.html">KONTAK</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb" class="small mb-2">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-muted text-decoration-none">Beranda</a></li>
+                    <li class="breadcrumb-item active text-navy fw-medium" aria-current="page">Detail Berita</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-navy mb-1">Detail Berita</h1>
+            <p class="text-muted mb-0">Berita dan cerita dari lingkungan SD Negeri 18 Pandan.</p>
+            <div class="red-line"></div>
+        </div>
+    </header>
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-8">
+                    <div class="detail-card shadow-sm" id="kartuDetail">
+                        <p class="text-muted mb-0">Memuat berita...</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="sidebar-soft mb-4">
+                        <h5 class="fw-bold text-navy mb-3">Tentang halaman ini</h5>
+                        <p class="text-muted small mb-0" style="line-height: 1.65;">
+                            Berita diterbitkan operator sekolah setelah mendapat persetujuan kepala sekolah.
+                        </p>
+                    </div>
+                    <div class="sidebar-navy shadow-sm">
+                        <h5 class="fw-bold mb-3">Cari jadwal sekolah?</h5>
+                        <p class="small opacity-90 mb-4" style="line-height: 1.6;">
+                            Lihat agenda dan pengumuman akademik sekolah.
+                        </p>
+                        <a href="berita.html" class="btn btn-light text-navy fw-bold rounded-pill px-4 py-2 small">
+                            Lihat kalender &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-navy text-white pt-4 pb-3">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap border-bottom border-secondary pb-3 mb-3">
+                <div>
+                    <h6 class="fw-bold mb-0">SD NEGERI 18 PANDAN</h6>
+                    <small class="opacity-75">Berilmu, Berkarakter, Berprestasi</small>
+                </div>
+                <div class="small opacity-75 mt-2 mt-md-0 text-md-end">
+                    <div>Dusun Landau Tuan</div>
+                    <div>NPSN 30102756</div>
+                </div>
+            </div>
+            <div class="text-center small opacity-75">&copy; 2026 SD Negeri 18 Pandan</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const kartu = document.getElementById('kartuDetail');
+        const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+        function urlAman(u) {
+            u = String(u || '').trim();
+            return /^(https?:\/\/|\/(?!\/))/i.test(u) ? u : '';
+        }
+
+        function buat(tag, kelas, teks) {
+            const e = document.createElement(tag);
+            if (kelas) e.className = kelas;
+            if (teks !== undefined && teks !== null) e.textContent = teks;
+            return e;
+        }
+
+        function tanggalIndo(s) {
+            if (!s) return '';
+            const m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (!m) return '';
+            return parseInt(m[3], 10) + ' ' + BULAN[parseInt(m[2], 10) - 1] + ' ' + m[1];
+        }
+
+        function tombolKembali() {
+            const a = buat('a', 'btn btn-soft-blue px-4 py-2 small', '\u2190 Kembali ke berita');
+            a.href = 'berita-tes.html';
+            return a;
+        }
+
+        function tampilkanPesan(teks) {
+            kartu.replaceChildren();
+            kartu.appendChild(buat('h5', 'fw-bold text-navy mb-3', teks));
+            kartu.appendChild(buat('p', 'text-muted small mb-4', 'Berita mungkin belum terbit atau alamatnya salah.'));
+            kartu.appendChild(tombolKembali());
+        }
+
+        function tampilkan(b) {
+            kartu.replaceChildren();
+            document.title = (b.judul || 'Detail Berita') + ' - SD Negeri 18 Pandan';
+
+            const gambar = urlAman(b.gambar);
+            if (gambar) {
+                const img = buat('img', 'cover');
+                img.src = gambar;
+                img.alt = b.judul || '';
+                img.onerror = function () { this.style.display = 'none'; };
+                kartu.appendChild(img);
+            }
+
+            if (b.kategori) {
+                kartu.appendChild(buat('div', 'text-danger fw-bold small text-uppercase mb-3', b.kategori));
+            }
+            kartu.appendChild(buat('h3', 'fw-bold text-navy mb-3', b.judul));
+
+            const meta = ['SD Negeri 18 Pandan', tanggalIndo(b.tanggal)].filter(Boolean).join(' \u2022 ');
+            kartu.appendChild(buat('p', 'text-muted small pb-3 mb-4 border-bottom', meta));
+
+            if (b.ringkasan) {
+                kartu.appendChild(buat('h6', 'fw-bold text-navy mb-4', b.ringkasan));
+            }
+
+            (b.isi || []).forEach(par => {
+                kartu.appendChild(buat('p', 'text-muted mb-3', par));
+            });
+
+            const jarak = buat('div', 'mb-4');
+            kartu.appendChild(jarak);
+            kartu.appendChild(tombolKembali());
+        }
+
+        const slug = new URLSearchParams(window.location.search).get('slug') || '';
+
+        if (!slug) {
+            tampilkanPesan('Berita belum dipilih.');
+        } else {
+            fetch('detail-berita-data.php?slug=' + encodeURIComponent(slug), { headers: { 'Accept': 'application/json' } })
+                .then(r => r.json())
+                .then(data => {
+                    if (!data || data.error || !data.berita) {
+                        tampilkanPesan('Berita tidak ditemukan.');
+                        return;
+                    }
+                    tampilkan(data.berita);
+                })
+                .catch(() => tampilkanPesan('Berita belum bisa dimuat.'));
+        }
+    </script>
+</body>
+</html>

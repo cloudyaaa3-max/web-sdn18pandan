@@ -1,0 +1,2 @@
+# Larang akses langsung dari browser ke folder config
+Require all denied
